@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "acquaviva",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "verdant-venus", "run", "dev", "--", "--port", "4488"],
+      "port": 4488,
+      "autoPort": false
+    }
+  ]
+}
