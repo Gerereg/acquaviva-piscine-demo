@@ -1,0 +1,127 @@
+---
+import { site } from "../../data/site";
+---
+
+<section id="contatti" class="relative overflow-hidden bg-sea py-24 text-cream lg:py-32">
+  <!-- accento caldo di sfondo -->
+  <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-sun/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-aqua/20 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
+    <!-- Copy -->
+    <div>
+      <h2 class="reveal text-[clamp(2.2rem,5vw,4rem)] text-cream">
+        Realizziamo la piscina dei tuoi sogni.
+      </h2>
+      <p class="reveal mt-6 max-w-md text-lg text-cream/85" data-delay="0.08">
+        Raccontaci il tuo progetto: ti ricontattiamo per un sopralluogo gratuito e
+        senza impegno in tutta la Versilia.
+      </p>
+
+      <div class="reveal mt-10 space-y-4" data-delay="0.14">
+        <a href={`tel:${site.phoneHref}`} class="flex items-center gap-4 text-cream/90 transition-colors hover:text-sun">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5c0 9 7 16 16 16l1.5-3.5-4-1.5-1.5 1.5a12 12 0 0 1-5-5L11.5 11l-1.5-4L6 5H3Z" fill="currentColor"/></svg>
+          </span>
+          {site.phone}
+        </a>
+        <a href={`https://wa.me/${site.whatsappHref}`} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-cream/90 transition-colors hover:text-sun">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          WhatsApp · {site.whatsapp}
+        </a>
+        <a href={`mailto:${site.email}`} class="flex items-center gap-4 text-cream/90 transition-colors hover:text-sun">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          {site.email}
+        </a>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="reveal rounded-2xl bg-cream p-6 text-sea shadow-2xl lg:p-9" data-delay="0.1">
+      <form class="space-y-5" data-lead-form novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-medium">Nome e cognome *</span>
+            <input name="name" required type="text" autocomplete="name"
+              class="w-full rounded-xl border border-sea/15 bg-cream px-4 py-3 outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-medium">Telefono *</span>
+            <input name="phone" required type="tel" autocomplete="tel"
+              class="w-full rounded-xl border border-sea/15 bg-cream px-4 py-3 outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+          </label>
+        </div>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-medium">Email *</span>
+          <input name="email" required type="email" autocomplete="email"
+            class="w-full rounded-xl border border-sea/15 bg-cream px-4 py-3 outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+        </label>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-medium">Località</span>
+            <input name="city" type="text"
+              class="w-full rounded-xl border border-sea/15 bg-cream px-4 py-3 outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-medium">Tipo di piscina</span>
+            <select name="type"
+              class="w-full rounded-xl border border-sea/15 bg-cream px-4 py-3 outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30">
+              <option value="">Non lo so ancora</option>
+              <option>A sfioro / Infinity</option>
+              <option>Interrata su misura</option>
+              <option>Mosaico</option>
+              <option>Wellness / outdoor</option>
+            </select>
+          </label>
+        </div>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-medium">Il tuo progetto</span>
+          <textarea name="message" rows="3"
+            class="w-full rounded-xl border border-sea/15 bg-cream px-4 py-3 outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30"></textarea>
+        </label>
+
+        <!-- honeypot anti-spam -->
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+        <button type="submit"
+          class="min-h-[52px] w-full rounded-full bg-sun px-8 py-4 text-lg font-medium text-ink shadow-lg shadow-sun/25 transition-all hover:-translate-y-0.5 hover:bg-sun/90">
+          Richiedi un sopralluogo gratuito
+        </button>
+        <p class="text-center text-xs text-sea/55">
+          Inviando accetti la <a href="/privacy" class="underline hover:text-aqua">privacy policy</a>. Ti
+          ricontattiamo entro 24h.
+        </p>
+        <p data-form-feedback role="status" class="hidden rounded-xl bg-aqua/10 px-4 py-3 text-center text-sm font-medium text-aqua"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupLeadForm() {
+    const form = document.querySelector<HTMLFormElement>("[data-lead-form]");
+    const feedback = document.querySelector<HTMLElement>("[data-form-feedback]");
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      // Honeypot: se compilato, ignora silenziosamente
+      if ((form.elements.namedItem("company") as HTMLInputElement)?.value) return;
+      if (!form.reportValidity()) return;
+
+      // Demo: nessun backend collegato. Integrare con Formspree/endpoint reale.
+      feedback?.classList.remove("hidden");
+      if (feedback)
+        feedback.textContent =
+          "Grazie! Richiesta ricevuta — ti ricontattiamo entro 24h. (Demo: nessun invio reale)";
+      form.reset();
+    });
+  }
+  setupLeadForm();
+  document.addEventListener("astro:after-swap", setupLeadForm);
+</script>

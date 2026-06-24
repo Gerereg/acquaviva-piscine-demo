@@ -1,0 +1,102 @@
+---
+import { nav, site } from "../data/site";
+import Button from "./ui/Button.astro";
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  data-header
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-sea" data-header-logo>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-aqua">
+        <path d="M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Acquaviva
+    </a>
+
+    <!-- Nav desktop -->
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Principale">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class="text-base font-medium text-sea/80 transition-colors hover:text-aqua"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden lg:block">
+      <Button href="/#contatti" size="md">Preventivo gratuito</Button>
+    </div>
+
+    <!-- Toggle mobile -->
+    <button
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-full text-sea lg:hidden"
+      aria-label="Apri il menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu mobile -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-sea/10 bg-cream/95 px-5 py-6 backdrop-blur lg:hidden"
+    data-menu-panel
+  >
+    <nav class="flex flex-col gap-1" aria-label="Mobile">
+      {nav.map((item) => (
+        <a href={item.href} class="rounded-xl px-3 py-3 text-lg font-medium text-sea hover:bg-sand" data-menu-link>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-4">
+      <Button href="/#contatti" size="lg" class="w-full">Preventivo gratuito</Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupHeader() {
+    const header = document.querySelector<HTMLElement>("[data-header]");
+    const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
+    if (!header) return;
+
+    // Sfondo dell'header allo scroll
+    const onScroll = () => {
+      const solid = window.scrollY > 24;
+      header.classList.toggle("bg-cream/90", solid);
+      header.classList.toggle("backdrop-blur", solid);
+      header.classList.toggle("shadow-sm", solid);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Menu mobile
+    const close = () => {
+      panel?.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+    };
+    toggle?.addEventListener("click", () => {
+      const open = panel?.classList.toggle("hidden");
+      toggle.setAttribute("aria-expanded", String(open === false));
+    });
+    document.querySelectorAll("[data-menu-link]").forEach((l) =>
+      l.addEventListener("click", close)
+    );
+  }
+  setupHeader();
+  document.addEventListener("astro:after-swap", setupHeader);
+</script>

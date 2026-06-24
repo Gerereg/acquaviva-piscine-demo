@@ -1,0 +1,65 @@
+---
+import Button from "../ui/Button.astro";
+
+const projects = [
+  {
+    title: "Infinity sul mare",
+    place: "Forte dei Marmi",
+    type: "A sfioro",
+    grad: "linear-gradient(150deg,#7ec9cf,#0f6d78)",
+    span: "lg:col-span-2 lg:row-span-2",
+  },
+  {
+    title: "Giardino mediterraneo",
+    place: "Pietrasanta",
+    type: "Interrata su misura",
+    grad: "linear-gradient(150deg,#1fa0a8,#0a3d4a)",
+    span: "",
+  },
+  {
+    title: "Mosaico d'autore",
+    place: "Viareggio",
+    type: "Mosaico",
+    grad: "linear-gradient(150deg,#e8a04b,#0f6d78)",
+    span: "",
+  },
+];
+---
+
+<section id="realizzazioni" class="bg-sea py-24 text-cream lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
+      <div class="max-w-2xl">
+        <p class="reveal mb-4 text-sm font-semibold uppercase tracking-wider text-mist">Realizzazioni</p>
+        <h2 class="reveal text-[clamp(2rem,4vw,3.25rem)] text-cream" data-delay="0.05">
+          Progetti che parlano da soli.
+        </h2>
+      </div>
+      <div class="reveal" data-delay="0.1">
+        <Button href="/realizzazioni" variant="ghost" class="!text-cream !border-cream/30 hover:!bg-cream/10">
+          Vedi tutte
+        </Button>
+      </div>
+    </div>
+
+    <div class="grid auto-rows-[220px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p, i) => (
+        <article
+          class={`reveal group relative flex flex-col justify-end overflow-hidden rounded-2xl p-6 ${p.span}`}
+          data-delay={(i * 0.06).toFixed(2)}
+        >
+          <div
+            class="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
+            style={`background:${p.grad};`}
+          ></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent"></div>
+          <div class="relative">
+            <span class="text-xs font-semibold uppercase tracking-wider text-mist">{p.type}</span>
+            <h3 class="mt-1 font-display text-2xl text-cream">{p.title}</h3>
+            <p class="mt-1 text-sm text-cream/80">{p.place}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

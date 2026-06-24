@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Font self-hosted via Fontsource */
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+/* ── Design System Acquaviva (vedi design.md) ───────────────────────── */
+@theme {
+  /* Palette */
+  --color-sea: #0a3d4a;   /* Blu profondo — testi, sezioni scure, footer */
+  --color-aqua: #1fa0a8;  /* Turchese — accento primario, link, hover */
+  --color-mist: #bfe3e0;  /* Azzurro chiaro — sfondi tenui, separatori */
+  --color-cream: #faf7f1; /* Bianco caldo — sfondo base (MAI #fff) */
+  --color-sand: #ede3d2;  /* Sabbia — sezioni alternate, card */
+  --color-sun: #e8a04b;   /* Sole/terracotta — CTA, accenti caldi */
+  --color-ink: #06262e;   /* Inchiostro — massimo contrasto su chiaro */
+
+  /* Tipografia */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Raggi morbidi */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-sea);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--color-sea);
+}
+
+a { color: inherit; }
+
+::selection {
+  background-color: var(--color-aqua);
+  color: var(--color-cream);
+}
+
+/* Reveal allo scroll (gestito da GSAP): stato iniziale solo con JS attivo */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: opacity, transform;
+}
+
+/* Rispetto di prefers-reduced-motion: nessun elemento resta nascosto */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+}

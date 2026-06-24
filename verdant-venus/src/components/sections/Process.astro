@@ -1,0 +1,50 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "Sopralluogo",
+    desc: "Veniamo da te, ascoltiamo il desiderio e misuriamo lo spazio. Gratis e senza impegno.",
+  },
+  {
+    n: "02",
+    title: "Progetto",
+    desc: "Rendering, materiali e preventivo trasparente. Vedi la tua piscina prima di costruirla.",
+  },
+  {
+    n: "03",
+    title: "Realizzazione",
+    desc: "Una sola squadra, tempi definiti, cantiere ordinato. Aggiornamenti a ogni fase.",
+  },
+  {
+    n: "04",
+    title: "Assistenza",
+    desc: "Collaudo, consegna e supporto negli anni. Restiamo il tuo punto di riferimento.",
+  },
+];
+---
+
+<section id="come-lavoriamo" class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+  <div class="mb-12 max-w-2xl lg:mb-16">
+    <p class="reveal mb-4 text-sm font-semibold uppercase tracking-wider text-aqua">Come lavoriamo</p>
+    <h2 class="reveal text-[clamp(2rem,4vw,3.25rem)]" data-delay="0.05">
+      Un percorso chiaro, dal sogno alla realtà.
+    </h2>
+    <p class="reveal mt-5 text-lg text-sea/75" data-delay="0.1">
+      Sappiamo che è un investimento importante. Per questo ti diciamo sempre cosa
+      aspettarti, passo dopo passo.
+    </p>
+  </div>
+
+  <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {steps.map((s, i) => (
+      <li
+        class="reveal relative rounded-2xl border border-sea/10 bg-cream p-7 transition-shadow hover:shadow-lg"
+        data-delay={(i * 0.07).toFixed(2)}
+      >
+        <span class="font-display text-4xl font-semibold text-aqua/40">{s.n}</span>
+        <h3 class="mt-3 text-xl">{s.title}</h3>
+        <p class="mt-2 text-sea/75">{s.desc}</p>
+      </li>
+    ))}
+  </ol>
+</section>

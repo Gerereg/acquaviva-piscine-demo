@@ -1,0 +1,39 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "md" | "lg";
+  class?: string;
+  external?: boolean;
+}
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  class: className = "",
+  external = false,
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua";
+const sizes = {
+  md: "px-6 py-3 text-base min-h-[48px]",
+  lg: "px-8 py-4 text-lg min-h-[52px]",
+};
+const variants = {
+  // CTA calda — terracotta riservata all'azione (vedi design.md)
+  primary:
+    "bg-sun text-ink shadow-lg shadow-sun/25 hover:bg-sun/90 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-sun/30",
+  secondary:
+    "bg-sea text-cream hover:bg-aqua hover:-translate-y-0.5",
+  ghost:
+    "border border-sea/25 text-sea hover:border-aqua hover:text-aqua hover:bg-aqua/5",
+};
+const cls = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+const rel = external ? "noopener noreferrer" : undefined;
+const target = external ? "_blank" : undefined;
+---
+
+<a href={href} class={cls} rel={rel} target={target}>
+  <slot />
+</a>
