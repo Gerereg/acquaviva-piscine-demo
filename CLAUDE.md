@@ -58,8 +58,11 @@ npm run preview    # anteprima della build
 
 ## Stato del progetto
 - [x] Brief, design system, sitemap definiti
-- [ ] Scaffold Astro + Tailwind + dipendenze
-- [ ] Generazione immagini AI (hero + sezioni)
-- [ ] Home page
-- [ ] Pagine interne
+- [x] Scaffold Astro + Tailwind + dipendenze (progetto in `verdant-venus/`)
+- [ ] Generazione immagini AI (hero + sezioni) — ora placeholder a gradiente
+- [x] Home page (tutte le sezioni della sitemap, build verde, mobile ok)
+- [ ] Pagine interne (Realizzazioni, Piscine, Chi siamo, Come lavoriamo, Contatti, Privacy/Cookie)
 - [ ] SEO, legale, form, performance, deploy (vedi `CHECKLIST-RILASCIO.md`)
+
+> Nota: la base Astro è nella sottocartella `verdant-venus/` (nome generato dallo scaffold).
+> Comandi dalla root: `npm --prefix verdant-venus run dev` / `... run build`.
