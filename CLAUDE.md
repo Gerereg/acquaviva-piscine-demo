@@ -66,3 +66,17 @@ npm run preview    # anteprima della build
 
 > Nota: la base Astro è nella sottocartella `verdant-venus/` (nome generato dallo scaffold).
 > Comandi dalla root: `npm --prefix verdant-venus run dev` / `... run build`.
+
+## Metodo (perché il design è venuto pulito — replicabile)
+Il risultato non è venuto da "tanti prompt", ma da tre cose moltiplicate. Replicare in quest'ordine:
+1. **Brief opinionato PRIMA del codice** (`design.md` + `brief.md`): vincoli concreti, non aggettivi. Palette con hex e ruoli, font con pesi, divieti espliciti (es. "MAI #FFF", "terracotta solo CTA"). È ciò che impedisce lo scivolamento nei look generici.
+2. **Skill `frontend-design`** per il *metodo*: ragionare in token, scegliere **un solo segno distintivo** (qui la "linea d'acqua"), evitare i 3 default da AI, auto-critica prima di costruire.
+3. **Loop di verifica visiva**: screenshot dopo ogni step (preview MCP) → trovati e corretti bug reali (layer CSS, z-index) invece di consegnare alla cieca.
+
+Regola d'oro: se un design viene anonimo, di solito manca il punto 1 (si è partiti dal codice).
+
+## Crediti media (tutto stock, nessuna AI generativa)
+- **Video hero:** Mixkit (licenza libera, no attribuzione obbligatoria) — clip acqua piscina.
+- **Foto:** Unsplash (8 scatti, piscine/ville mediterranee).
+- **Pipeline:** scaricati e ottimizzati in locale con `ffmpeg` (video → WebM/MP4 + poster) e `cwebp` (foto → WebP). File in `verdant-venus/public/media/` con slug parlanti.
+- **Sostituzione:** per usare scatti reali dei cantieri, rimpiazzare i file mantenendo gli stessi nomi.
