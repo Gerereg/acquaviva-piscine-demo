@@ -1,16 +1,16 @@
 ---
-import { nav, site } from "../data/site";
+import { nav } from "../data/site";
 import Button from "./ui/Button.astro";
 ---
 
 <header
   id="site-header"
-  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  class="fixed inset-x-0 top-0 z-50 text-cream transition-colors duration-300"
   data-header
 >
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-sea" data-header-logo>
+    <a href="/" class="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-current">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-aqua">
         <path d="M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
@@ -20,10 +20,7 @@ import Button from "./ui/Button.astro";
     <!-- Nav desktop -->
     <nav class="hidden items-center gap-7 lg:flex" aria-label="Principale">
       {nav.map((item) => (
-        <a
-          href={item.href}
-          class="text-base font-medium text-sea/80 transition-colors hover:text-aqua"
-        >
+        <a href={item.href} class="text-base font-medium text-current/85 transition-colors hover:text-aqua">
           {item.label}
         </a>
       ))}
@@ -36,7 +33,7 @@ import Button from "./ui/Button.astro";
     <!-- Toggle mobile -->
     <button
       type="button"
-      class="flex h-11 w-11 items-center justify-center rounded-full text-sea lg:hidden"
+      class="flex h-11 w-11 items-center justify-center rounded-full text-current lg:hidden"
       aria-label="Apri il menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -51,7 +48,7 @@ import Button from "./ui/Button.astro";
   <!-- Menu mobile -->
   <div
     id="mobile-menu"
-    class="hidden border-t border-sea/10 bg-cream/95 px-5 py-6 backdrop-blur lg:hidden"
+    class="hidden border-t border-sea/10 bg-cream/95 px-5 py-6 text-sea backdrop-blur lg:hidden"
     data-menu-panel
   >
     <nav class="flex flex-col gap-1" aria-label="Mobile">
@@ -74,12 +71,14 @@ import Button from "./ui/Button.astro";
     const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
     if (!header) return;
 
-    // Sfondo dell'header allo scroll
+    // Allo scroll: sfondo solido chiaro + testo scuro (su hero scuro = testo chiaro)
     const onScroll = () => {
       const solid = window.scrollY > 24;
       header.classList.toggle("bg-cream/90", solid);
       header.classList.toggle("backdrop-blur", solid);
       header.classList.toggle("shadow-sm", solid);
+      header.classList.toggle("text-sea", solid);
+      header.classList.toggle("text-cream", !solid);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -93,9 +92,7 @@ import Button from "./ui/Button.astro";
       const open = panel?.classList.toggle("hidden");
       toggle.setAttribute("aria-expanded", String(open === false));
     });
-    document.querySelectorAll("[data-menu-link]").forEach((l) =>
-      l.addEventListener("click", close)
-    );
+    document.querySelectorAll("[data-menu-link]").forEach((l) => l.addEventListener("click", close));
   }
   setupHeader();
   document.addEventListener("astro:after-swap", setupHeader);

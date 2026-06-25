@@ -1,0 +1,27 @@
+---
+// Segno distintivo Acquaviva: una sottile "linea d'acqua" che separa le sezioni.
+// Richiama le onde del logo e il bordo a sfioro. Deriva lenta (drift), respira reduced-motion.
+interface Props {
+  class?: string;
+  color?: string; // override colore (es. su sfondo scuro)
+}
+const { class: className = "", color } = Astro.props;
+
+// Onda ripetuta: ampiezza ~7px, semi-lunghezza 60px → lunghezza d'onda 120px (= drift).
+const seg = 60;
+const count = 30;
+let d = "M0 9";
+for (let i = 0; i < count; i++) {
+  d += i === 0 ? ` q ${seg / 2} -7 ${seg} 0` : ` t ${seg} 0`;
+}
+---
+
+<svg
+  class:list={["waterline", className]}
+  viewBox="0 0 1800 18"
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  style={color ? `color:${color}` : undefined}
+>
+  <path class="waterline-track" d={d} />
+</svg>

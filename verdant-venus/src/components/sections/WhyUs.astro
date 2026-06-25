@@ -1,48 +1,40 @@
 ---
+import WaterLine from "../ui/WaterLine.astro";
+
 const values = [
   {
     title: "Su misura, davvero",
     desc: "Niente cataloghi. Disegniamo la piscina partendo dal tuo spazio, dalla luce e dal tuo gusto.",
-    icon: "M4 12h16M12 4v16",
   },
   {
     title: "Materiali che durano",
     desc: "Selezioniamo finiture, mosaici e tecnologie di qualità. Bellezza che resta negli anni.",
-    icon: "M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4Z",
   },
   {
     title: "Chiavi in mano",
     desc: "Una sola squadra dal progetto al collaudo. Tempi chiari, cantiere pulito, zero pensieri.",
-    icon: "M9 3h6l1 4-2 2v9a2 2 0 0 1-4 0V9L8 7l1-4Z",
   },
   {
     title: "Assistenza nel tempo",
     desc: "Restiamo al tuo fianco anche dopo il primo tuffo: manutenzione e supporto dedicato.",
-    icon: "M12 6v6l4 2",
   },
 ];
 ---
 
 <section class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
-  <div class="mb-12 max-w-2xl lg:mb-16">
-    <p class="reveal mb-4 text-sm font-semibold uppercase tracking-wider text-aqua">Perché Acquaviva</p>
-    <h2 class="reveal text-[clamp(2rem,4vw,3.25rem)]" data-delay="0.05">
+  <div class="mb-14 max-w-2xl">
+    <p class="reveal eyebrow mb-5 text-aqua">Perché Acquaviva</p>
+    <h2 class="reveal display text-[clamp(2rem,4.5vw,3.5rem)] text-sea" data-delay="0.05">
       Un partner di fiducia per un investimento importante.
     </h2>
   </div>
 
-  <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+  <div class="grid gap-px overflow-hidden rounded-2xl bg-sea/10 sm:grid-cols-2">
     {values.map((v, i) => (
-      <div class="reveal flex gap-5" data-delay={(i * 0.06).toFixed(2)}>
-        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua/12 text-aqua">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d={v.icon} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="text-xl">{v.title}</h3>
-          <p class="mt-2 text-sea/75">{v.desc}</p>
-        </div>
+      <div class="reveal bg-cream p-8 lg:p-10" data-delay={(i * 0.05).toFixed(2)}>
+        <WaterLine class="!h-3 !w-10 !opacity-100" />
+        <h3 class="mt-5 text-xl text-sea">{v.title}</h3>
+        <p class="mt-2 text-sea/70">{v.desc}</p>
       </div>
     ))}
   </div>

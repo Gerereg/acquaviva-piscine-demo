@@ -59,8 +59,8 @@ npm run preview    # anteprima della build
 ## Stato del progetto
 - [x] Brief, design system, sitemap definiti
 - [x] Scaffold Astro + Tailwind + dipendenze (progetto in `verdant-venus/`)
-- [ ] Generazione immagini AI (hero + sezioni) — ora placeholder a gradiente
-- [x] Home page (tutte le sezioni della sitemap, build verde, mobile ok)
+- [x] Media reali integrati: video hero (Mixkit) + foto (Unsplash), ottimizzati WebM/WebP in `public/media/`
+- [x] Home page (tutte le sezioni della sitemap, build verde, mobile ok) — direzione "editoriale immersivo", gradienti decorativi rimossi, segno distintivo "linea d'acqua"
 - [ ] Pagine interne (Realizzazioni, Piscine, Chi siamo, Come lavoriamo, Contatti, Privacy/Cookie)
 - [ ] SEO, legale, form, performance, deploy (vedi `CHECKLIST-RILASCIO.md`)
 

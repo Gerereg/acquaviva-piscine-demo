@@ -1,35 +1,49 @@
 ---
 const stats = [
   { value: 200, suffix: "+", label: "Piscine realizzate" },
-  { value: 20, suffix: "+", label: "Anni di esperienza" },
+  { value: 20, suffix: "+", label: "Anni in Versilia" },
   { value: 100, suffix: "%", label: "Progetti su misura" },
 ];
 ---
 
 <section id="chi-siamo" class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
-  <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-    <div>
-      <p class="reveal mb-4 text-sm font-semibold uppercase tracking-wider text-aqua">Chi siamo</p>
-      <h2 class="reveal text-[clamp(2rem,4vw,3.25rem)]" data-delay="0.05">
-        Artigiani dell'acqua, dal progetto al primo tuffo.
+  <div class="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <p class="reveal eyebrow mb-5 text-aqua">Chi siamo</p>
+      <h2 class="reveal display text-[clamp(2rem,4.5vw,3.5rem)] text-sea" data-delay="0.05">
+        Artigiani dell'acqua,<br />dal progetto al primo tuffo.
       </h2>
-      <p class="reveal mt-6 text-lg text-sea/75" data-delay="0.1">
+      <p class="reveal mt-7 max-w-xl text-lg text-sea/75" data-delay="0.1">
         Acquaviva nasce in Versilia dalla passione per l'outdoor di pregio. Seguiamo ogni
         piscina come un pezzo unico: ascoltiamo il luogo, disegniamo intorno alla tua villa,
-        costruiamo con materiali che durano nel tempo. Una sola squadra, dalla prima visita
+        costruiamo con materiali che durano. Una sola squadra, dalla prima visita
         all'assistenza negli anni.
       </p>
     </div>
 
-    <dl class="grid grid-cols-3 gap-4 lg:gap-6">
-      {stats.map((s, i) => (
-        <div class="reveal rounded-2xl bg-sand/60 p-5 text-center lg:p-7" data-delay={(i * 0.08).toFixed(2)}>
-          <dd class="font-display text-[clamp(2.2rem,5vw,3.5rem)] font-semibold leading-none text-sea">
-            <span data-count={s.value}>0</span>{s.suffix}
-          </dd>
-          <dt class="mt-2 text-sm text-sea/70 lg:text-base">{s.label}</dt>
-        </div>
-      ))}
-    </dl>
+    <!-- Foto atmosferica: la sezione respira con un'immagine vera -->
+    <div class="reveal lg:col-span-5" data-delay="0.12">
+      <div class="photo group aspect-[5/4] rounded-2xl">
+        <img
+          src="/media/acquaviva-pergola-tramonto.webp"
+          alt="Piscina a sfioro con pergola al tramonto, vista sul mare della Versilia"
+          width="1600"
+          height="950"
+          loading="lazy"
+        />
+      </div>
+    </div>
   </div>
+
+  <!-- Statistiche: riga editoriale, separatori a filo -->
+  <dl class="reveal mt-16 grid grid-cols-1 divide-y divide-sea/12 border-t border-sea/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0" data-delay="0.05">
+    {stats.map((s) => (
+      <div class="flex items-baseline gap-4 py-6 sm:flex-col sm:items-start sm:gap-1 sm:px-8 sm:first:pl-0">
+        <dd class="display text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-none text-sea">
+          <span data-count={s.value}>0</span>{s.suffix}
+        </dd>
+        <dt class="text-sea/65">{s.label}</dt>
+      </div>
+    ))}
+  </dl>
 </section>

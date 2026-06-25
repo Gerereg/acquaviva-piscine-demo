@@ -1,52 +1,73 @@
 ---
 import Button from "../ui/Button.astro";
+import WaterLine from "../ui/WaterLine.astro";
 ---
 
-<section class="relative flex min-h-[100svh] items-end overflow-hidden">
-  <!-- Sfondo: placeholder mediterraneo (sostituire con foto AI full-bleed in /public/images) -->
-  <div class="absolute inset-0 -z-10" data-parallax="0.12">
-    <div
-      class="h-[115%] w-full"
-      style="background:
-        radial-gradient(120% 80% at 70% 10%, #f4c879 0%, rgba(244,200,121,0) 45%),
-        linear-gradient(180deg, #7ec9cf 0%, #2ba0a8 38%, #0f6d78 70%, #0a3d4a 100%);"
-    >
-    </div>
-    <!-- riflessi acqua -->
-    <div class="absolute inset-0 opacity-30 mix-blend-soft-light"
-      style="background:repeating-linear-gradient(180deg, transparent 0 14px, rgba(255,255,255,.18) 14px 15px);">
-    </div>
-  </div>
-  <!-- velo per leggibilità -->
-  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-sea/70 via-sea/10 to-transparent"></div>
+<section class="relative flex min-h-[100svh] items-end overflow-hidden bg-ink">
+  <!-- Video full-bleed: protagonista dell'hero -->
+  <video
+    class="absolute inset-0 z-0 h-full w-full object-cover"
+    poster="/media/acquaviva-hero-poster.webp"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    data-hero-video
+  >
+    <source src="/media/acquaviva-hero.webm" type="video/webm" />
+    <source src="/media/acquaviva-hero.mp4" type="video/mp4" />
+  </video>
 
-  <div class="mx-auto w-full max-w-7xl px-5 pb-20 pt-32 lg:px-8 lg:pb-28">
-    <div class="max-w-3xl">
-      <p class="reveal mb-5 inline-flex items-center gap-2 rounded-full bg-cream/15 px-4 py-1.5 text-sm font-medium text-cream backdrop-blur">
-        <span class="h-2 w-2 rounded-full bg-sun"></span>
-        Piscine su misura · Versilia &amp; Costa Toscana
+  <!-- Scrim funzionale: unico gradiente ammesso, serve a leggere il testo -->
+  <div class="absolute inset-0 z-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/20"></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-32 lg:px-8 lg:pb-20">
+    <div class="max-w-4xl">
+      <p class="reveal eyebrow mb-6 flex items-center gap-3 text-mist">
+        <span class="h-px w-8 bg-sun"></span>
+        Piscine su misura · Versilia
       </p>
-      <h1 class="reveal font-display text-[clamp(2.6rem,7vw,5.5rem)] font-medium text-cream" data-delay="0.05">
-        La piscina dei tuoi sogni,<br />costruita su misura.
+      <h1 class="reveal display text-balance text-[clamp(2.8rem,8vw,6.5rem)] text-cream" data-delay="0.05">
+        L'acqua che <em>disegna</em> la tua villa.
       </h1>
-      <p class="reveal mt-6 max-w-xl text-lg text-cream/90 lg:text-xl" data-delay="0.12">
-        Progettiamo e realizziamo piscine a sfioro, infinity e a mosaico per ville e
-        giardini di pregio. Artigianalità toscana, design mediterraneo, assistenza
-        chiavi in mano.
+      <p class="reveal mt-7 max-w-xl text-lg text-cream/85 lg:text-xl" data-delay="0.12">
+        Progettiamo e costruiamo piscine a sfioro, infinity e a mosaico per le ville
+        della Versilia. Una sola squadra, dal primo schizzo al primo tuffo.
       </p>
       <div class="reveal mt-9 flex flex-wrap gap-4" data-delay="0.18">
         <Button href="/#contatti" size="lg">Richiedi un sopralluogo gratuito</Button>
-        <Button href="/#realizzazioni" size="lg" variant="ghost" class="!text-cream !border-cream/40 hover:!bg-cream/10">
+        <Button
+          href="/#realizzazioni"
+          size="lg"
+          variant="ghost"
+          class="!border-cream/35 !text-cream hover:!bg-cream/10"
+        >
           Guarda le realizzazioni
         </Button>
       </div>
     </div>
   </div>
 
-  <!-- indicatore scroll -->
-  <div class="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 text-cream/70">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="animate-bounce">
-      <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+  <!-- Linea d'acqua: transizione verso la sezione successiva -->
+  <div class="absolute inset-x-0 bottom-0 z-10">
+    <WaterLine class="opacity-80" color="#faf7f1" />
   </div>
 </section>
+
+<script>
+  // Rispetto di prefers-reduced-motion: niente video in autoplay, resta il poster.
+  function setupHeroVideo() {
+    const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay");
+      v.pause();
+    } else {
+      // Alcuni browser non avviano l'autoplay finché non lo chiediamo esplicitamente
+      v.play().catch(() => {});
+    }
+  }
+  setupHeroVideo();
+  document.addEventListener("astro:after-swap", setupHeroVideo);
+</script>
