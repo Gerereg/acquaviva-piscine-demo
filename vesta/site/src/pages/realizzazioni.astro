@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileCTABar from "../components/MobileCTABar.astro";
+import Realizzazioni from "../components/sections/Realizzazioni.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+---
+
+<Layout
+  title="Realizzazioni · cucine su misura"
+  description="Una selezione di cucine su misura firmate Vesta: isole in rovere, finiture in ottone, boiserie e piani in pietra naturale tra Milano, Brianza, Como, Lecco e Varese."
+>
+  <Header />
+  <main>
+    <section class="bg-graphite pb-16 pt-36 text-stone lg:pb-20 lg:pt-44">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <p class="eyebrow mb-4 text-brass">Portfolio</p>
+        <h1 class="display text-[clamp(2.4rem,6vw,4.5rem)] text-stone">Le nostre cucine su misura.</h1>
+        <p class="mt-6 max-w-xl text-lg text-stone/80">
+          Ogni cucina è un pezzo unico, disegnato sullo spazio e costruito in falegnameria.
+          Qui sotto una selezione: per vederne altre, scrivici.
+        </p>
+      </div>
+    </section>
+    <Realizzazioni />
+    <FinalCTA />
+  </main>
+  <Footer />
+  <MobileCTABar />
+</Layout>

@@ -1,0 +1,78 @@
+---
+import Button from "../ui/Button.astro";
+import BrassRule from "../ui/BrassRule.astro";
+---
+
+<section class="relative flex min-h-[100svh] items-end overflow-hidden bg-graphite">
+  <!-- Video full-bleed: protagonista dell'hero (mani che lavorano il legno) -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <video
+      class="absolute left-0 -top-[12%] h-[125%] w-full object-cover"
+      poster="/media/vesta-hero-poster.webp"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      data-hero-video
+      data-parallax="0.07"
+    >
+      <source src="/media/vesta-hero.webm" type="video/webm" />
+      <source src="/media/vesta-hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Scrim funzionale: unico gradiente ammesso, serve a leggere il testo -->
+  <div class="absolute inset-0 z-[1] bg-gradient-to-t from-graphite/92 via-graphite/45 to-graphite/25"></div>
+  <div class="absolute inset-x-0 top-0 z-[1] h-40 bg-gradient-to-b from-graphite/70 to-transparent"></div>
+
+  <!-- Micro-segno d'angolo (registro/squadra di falegnameria) -->
+  <div class="absolute right-6 top-28 z-10 hidden lg:block" aria-hidden="true">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" class="text-brass/90">
+      <path d="M46 18 V2 H30" stroke="currentColor" stroke-width="1" />
+      <path d="M46 10 V2 H38" stroke="currentColor" stroke-width="1" />
+    </svg>
+  </div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-24 pt-32 lg:px-8 lg:pb-28">
+    <div class="max-w-3xl">
+      <p class="reveal eyebrow mb-6 flex items-center gap-3 text-stone/80">
+        <BrassRule variant="tick" />
+        Atelier di cucine su misura · Lentate sul Seveso
+      </p>
+      <h1 class="reveal display text-[clamp(2.75rem,7vw,6rem)] text-stone" data-delay="0.05">
+        La cucina nasce<br />dalle mani.
+      </h1>
+      <p class="reveal mt-7 max-w-xl text-lg text-stone/85 lg:text-xl" data-delay="0.12">
+        Progettiamo e costruiamo cucine su misura in legno massello, acciaio e pietra —
+        una alla volta, nella nostra falegnameria in Brianza.
+      </p>
+      <div class="reveal mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" data-delay="0.18">
+        <Button href="/#progetto" size="lg">Richiedi il tuo progetto</Button>
+        <a
+          href="/#realizzazioni"
+          class="group inline-flex items-center gap-2 border-b border-brass pb-1 font-medium text-stone transition-colors hover:text-brass"
+        >
+          Guarda le realizzazioni
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Rispetto di prefers-reduced-motion: niente autoplay, resta il poster.
+  function setupHeroVideo() {
+    const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay");
+      v.pause();
+    } else {
+      v.play().catch(() => {});
+    }
+  }
+  setupHeroVideo();
+  document.addEventListener("astro:after-swap", setupHeroVideo);
+</script>

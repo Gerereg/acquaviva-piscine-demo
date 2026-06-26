@@ -1,0 +1,39 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "md" | "lg";
+  class?: string;
+  external?: boolean;
+}
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  class: className = "",
+  external = false,
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass";
+const sizes = {
+  md: "px-6 py-3 text-base min-h-[48px]",
+  lg: "px-7 py-4 text-[1.0625rem] min-h-[52px]",
+};
+const variants = {
+  // ember = azione, RISERVATO alle CTA (vedi design.md)
+  primary:
+    "bg-ember text-stone shadow-sm shadow-ember/20 hover:bg-ember/90 hover:-translate-y-0.5",
+  secondary:
+    "bg-graphite text-stone hover:bg-graphite-soft hover:-translate-y-0.5",
+  ghost:
+    "border border-ink/25 text-ink hover:border-brass hover:text-brass hover:bg-brass/5",
+};
+const cls = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+const rel = external ? "noopener noreferrer" : undefined;
+const target = external ? "_blank" : undefined;
+---
+
+<a href={href} class={cls} rel={rel} target={target}>
+  <slot />
+</a>

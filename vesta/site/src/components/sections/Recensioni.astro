@@ -1,0 +1,44 @@
+---
+import BrassRule from "../ui/BrassRule.astro";
+
+const reviews = [
+  {
+    quote: "Ci hanno seguito dal primo sopralluogo al collaudo. La cucina è esattamente lo spazio che immaginavamo, fatta meglio di come speravamo.",
+    name: "Elena R.",
+    place: "Como",
+  },
+  {
+    quote: "Legno vero, incastri perfetti, zero sorprese. Dopo tre anni sembra ancora nuova.",
+    name: "Marco T.",
+    place: "Monza",
+  },
+  {
+    quote: "Hanno disegnato l'isola intorno alla nostra luce del mattino. Si vede che è fatta a mano.",
+    name: "Giulia & Paolo",
+    place: "Milano",
+  },
+];
+---
+
+<section id="recensioni" class="bg-shell py-[clamp(4.5rem,10vw,9rem)]">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <header class="reveal max-w-2xl">
+      <p class="eyebrow mb-4 text-bronze">Chi ci ha scelto</p>
+      <h2 class="text-[clamp(2rem,4vw,3.25rem)]">Parole di chi ci cucina ogni giorno.</h2>
+    </header>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      {reviews.map((r, i) => (
+        <figure class="reveal flex flex-col rounded-[4px] border border-ink/10 bg-stone p-7" data-delay={i * 0.06}>
+          <BrassRule variant="tick" />
+          <blockquote class="mt-4 font-display text-xl font-medium leading-snug text-ink">
+            “{r.quote}”
+          </blockquote>
+          <figcaption class="mt-6 text-sm text-ink/70">
+            <span class="font-semibold text-ink">{r.name}</span> · {r.place}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

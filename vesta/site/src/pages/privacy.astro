@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileCTABar from "../components/MobileCTABar.astro";
+import { site } from "../data/site";
+---
+
+<Layout title="Privacy Policy" description="Informativa sul trattamento dei dati personali di Vesta Cucine S.r.l." noindex={true}>
+  <Header lightTop={true} />
+  <main class="bg-stone pb-24 pt-36 lg:pt-44">
+    <div class="mx-auto max-w-3xl px-5 lg:px-8">
+      <p class="eyebrow mb-4 text-bronze">Informativa</p>
+      <h1 class="display text-[clamp(2.2rem,5vw,3.5rem)] text-ink">Privacy Policy</h1>
+      <div class="mt-8 space-y-5 text-ink/80 [&_h2]:pt-4 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink">
+        <p class="rounded-[4px] border border-brass/30 bg-shell p-4 text-sm text-ink/70">
+          Pagina dimostrativa. Testo placeholder da sostituire con l'informativa reale
+          redatta in conformità al GDPR (Reg. UE 2016/679) prima della pubblicazione.
+        </p>
+        <h2>Titolare del trattamento</h2>
+        <p>{site.legalName}, {site.address.street}, {site.address.zip} {site.address.city} ({site.address.region}). P.IVA {site.vat}. Email: {site.email}.</p>
+        <h2>Dati raccolti</h2>
+        <p>Tramite il form di contatto raccogliamo nome, telefono, email, comune e il messaggio che ci invii, al solo fine di ricontattarti per la tua richiesta di progetto o preventivo.</p>
+        <h2>Finalità e base giuridica</h2>
+        <p>I dati sono trattati per dare seguito alla tua richiesta (consenso e misure precontrattuali) e non vengono ceduti a terzi per finalità di marketing.</p>
+        <h2>Diritti dell'interessato</h2>
+        <p>Puoi richiedere in ogni momento accesso, rettifica, cancellazione o limitazione dei tuoi dati scrivendo a {site.email}.</p>
+      </div>
+      <p class="mt-10"><a href="/" class="border-b border-brass pb-1 font-medium text-ink hover:text-brass">← Torna alla home</a></p>
+    </div>
+  </main>
+  <Footer />
+  <MobileCTABar />
+</Layout>

@@ -1,0 +1,80 @@
+---
+import Button from "../ui/Button.astro";
+import { site } from "../../data/site";
+---
+
+<section id="atelier" class="bg-stone py-[clamp(4.5rem,10vw,9rem)]">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <!-- Copy + indirizzo + contatti -->
+      <div class="reveal">
+        <p class="eyebrow mb-4 text-bronze">Atelier · Lentate sul Seveso</p>
+        <h2 class="text-[clamp(2rem,4vw,3.25rem)]">Vieni a toccare i materiali.</h2>
+        <p class="mt-5 max-w-md text-ink/70">
+          L'atelier è nel cuore della Brianza del mobile. Prendi un appuntamento:
+          ti facciamo vedere il legno, l'acciaio e la pietra veri, e parliamo del tuo spazio.
+        </p>
+
+        <dl class="mt-8 space-y-4">
+          <div class="flex items-start gap-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="mt-0.5 shrink-0 text-brass">
+              <path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <dd class="text-ink">{site.address.street} · {site.address.zip} {site.address.city} ({site.address.region})</dd>
+          </div>
+          <div class="flex items-start gap-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="mt-0.5 shrink-0 text-brass">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <dd class="text-ink">{site.hours}</dd>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-ink">
+            <a href={`tel:${site.phoneHref}`} class="font-medium hover:text-brass">{site.phone}</a>
+            <a href={`https://wa.me/${site.whatsappHref}`} target="_blank" rel="noopener noreferrer" class="font-medium hover:text-brass">WhatsApp</a>
+            <a href={`mailto:${site.email}`} class="font-medium hover:text-brass">{site.email}</a>
+          </div>
+        </dl>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href="/#progetto" size="lg">Prenota una visita</Button>
+          <a
+            href={site.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-2 border-b border-brass pb-1 font-medium text-ink transition-colors hover:text-brass"
+          >
+            Apri in Google Maps
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- La bottega (foto reale dell'atelier) + chip località.
+           Per una mappa reale: sostituire con uno static map/embed mantenendo la chip. -->
+      <figure class="group reveal overflow-hidden rounded-[4px]">
+        <div class="photo scrim aspect-[4/3]">
+          <img
+            src="/media/vesta-falegnameria.webp"
+            alt="La falegnameria Vesta: un artigiano lavora il legno al banco"
+            width="1600"
+            height="1100"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="absolute inset-x-0 bottom-0 z-10 flex items-center gap-3 p-6">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-brass">
+              <path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <div>
+              <p class="eyebrow text-stone/85">La bottega · Brianza</p>
+              <p class="font-display text-lg font-semibold text-stone">Vesta — Via dei Falegnami 14</p>
+            </div>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

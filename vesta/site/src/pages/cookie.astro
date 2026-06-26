@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileCTABar from "../components/MobileCTABar.astro";
+import { site } from "../data/site";
+---
+
+<Layout title="Cookie Policy" description="Informativa sull'uso dei cookie del sito di Vesta Cucine S.r.l." noindex={true}>
+  <Header lightTop={true} />
+  <main class="bg-stone pb-24 pt-36 lg:pt-44">
+    <div class="mx-auto max-w-3xl px-5 lg:px-8">
+      <p class="eyebrow mb-4 text-bronze">Informativa</p>
+      <h1 class="display text-[clamp(2.2rem,5vw,3.5rem)] text-ink">Cookie Policy</h1>
+      <div class="mt-8 space-y-5 text-ink/80 [&_h2]:pt-4 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink">
+        <p class="rounded-[4px] border border-brass/30 bg-shell p-4 text-sm text-ink/70">
+          Pagina dimostrativa. Questo sito demo non utilizza cookie di profilazione né di
+          terze parti. Sostituire con la cookie policy reale prima della pubblicazione.
+        </p>
+        <h2>Cookie tecnici</h2>
+        <p>Sono utilizzati esclusivamente cookie tecnici necessari al funzionamento del sito, per i quali non è richiesto il consenso.</p>
+        <h2>Cookie di terze parti</h2>
+        <p>Nella versione demo non sono presenti cookie di profilazione o di terze parti. Eventuali servizi integrati (mappe, analytics) andranno dichiarati qui.</p>
+        <h2>Gestione</h2>
+        <p>Puoi gestire o eliminare i cookie dalle impostazioni del tuo browser. Per informazioni: {site.email}.</p>
+      </div>
+      <p class="mt-10"><a href="/" class="border-b border-brass pb-1 font-medium text-ink hover:text-brass">← Torna alla home</a></p>
+    </div>
+  </main>
+  <Footer />
+  <MobileCTABar />
+</Layout>

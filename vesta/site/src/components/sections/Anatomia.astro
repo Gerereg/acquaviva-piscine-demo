@@ -1,0 +1,46 @@
+---
+import BrassRule from "../ui/BrassRule.astro";
+
+const points = [
+  {
+    title: "Su misura reale",
+    body: "Non moduli adattati. Disegnata sul millimetro del tuo spazio, dei tuoi gesti, della tua luce.",
+  },
+  {
+    title: "Materiali veri",
+    body: "Massello, acciaio, pietra. Si toccano, durano e invecchiano bene — non si gonfiano al primo vapore.",
+  },
+  {
+    title: "Falegnameria interna",
+    body: "La costruiamo noi, in Brianza. Niente terzisti anonimi: chi la disegna conosce chi la monta.",
+  },
+  {
+    title: "Installazione e assistenza",
+    body: "Montiamo, regoliamo, collaudiamo. E restiamo: una cucina dura decenni, noi anche.",
+  },
+];
+---
+
+<section id="anatomia" class="bg-stone py-[clamp(4.5rem,10vw,9rem)]">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <header class="reveal lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow mb-4 text-bronze">Anatomia di una cucina su misura</p>
+        <h2 class="text-[clamp(2rem,4vw,3.25rem)]">Cosa c'è dentro, davvero.</h2>
+        <p class="mt-5 max-w-sm text-ink/70">
+          Quattro cose che non si vedono in foto, ma si sentono ogni giorno per vent'anni.
+        </p>
+      </header>
+
+      <dl class="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+        {points.map((p, i) => (
+          <div class="reveal" data-delay={i * 0.05}>
+            <BrassRule variant="tick" />
+            <dt class="mt-4 font-display text-xl font-semibold text-ink">{p.title}</dt>
+            <dd class="mt-2.5 text-ink/70">{p.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

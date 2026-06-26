@@ -1,0 +1,114 @@
+---
+import { nav } from "../data/site";
+import Button from "./ui/Button.astro";
+
+interface Props {
+  // true se la pagina ha lo sfondo chiaro sotto l'header (es. pagine legali):
+  // l'header parte già in stato solido/scuro così non resta invisibile.
+  lightTop?: boolean;
+}
+const { lightTop = false } = Astro.props;
+---
+
+<header
+  id="site-header"
+  class:list={[
+    "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+    lightTop ? "bg-stone/90 text-ink shadow-sm backdrop-blur" : "text-stone",
+  ]}
+  data-header
+  data-header-theme={lightTop ? "light" : "dark"}
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
+    <!-- Logo: marchio = nodo a farfalla (giunto) in ottone + wordmark -->
+    <a href="/" class="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-current">
+      <svg width="15" height="18" viewBox="0 0 12 14" fill="none" aria-hidden="true" class="fill-brass">
+        <path d="M1 1 L11 1 L8 7 L11 13 L1 13 L4 7 Z" />
+      </svg>
+      Vesta
+    </a>
+
+    <!-- Nav desktop -->
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Principale">
+      {nav.map((item) => (
+        <a href={item.href} class="text-base font-medium text-current/85 transition-colors hover:text-brass">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden lg:block">
+      <Button href="/#progetto" size="md">Richiedi il tuo progetto</Button>
+    </div>
+
+    <!-- Toggle mobile -->
+    <button
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-[2px] text-current lg:hidden"
+      aria-label="Apri il menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu mobile -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-ink/10 bg-stone/97 px-5 py-6 text-ink backdrop-blur lg:hidden"
+    data-menu-panel
+  >
+    <nav class="flex flex-col gap-1" aria-label="Mobile">
+      {nav.map((item) => (
+        <a href={item.href} class="rounded-[2px] px-3 py-3 text-lg font-medium text-ink hover:bg-shell" data-menu-link>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-4">
+      <Button href="/#progetto" size="lg" class="w-full">Richiedi il tuo progetto</Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupHeader() {
+    const header = document.querySelector<HTMLElement>("[data-header]");
+    const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
+    if (!header) return;
+
+    // Allo scroll: sfondo pietra solido + testo scuro; sull'hero scuro = testo chiaro.
+    // Su pagine con top chiaro (data-header-theme="light") resta sempre solido/scuro.
+    const darkTop = header.dataset.headerTheme !== "light";
+    const onScroll = () => {
+      const solid = window.scrollY > 24 || !darkTop;
+      header.classList.toggle("bg-stone/90", solid);
+      header.classList.toggle("backdrop-blur", solid);
+      header.classList.toggle("shadow-sm", solid);
+      header.classList.toggle("text-ink", solid);
+      header.classList.toggle("text-stone", !solid);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Menu mobile
+    const close = () => {
+      panel?.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+      toggle?.setAttribute("aria-label", "Apri il menu");
+    };
+    toggle?.addEventListener("click", () => {
+      const isOpen = panel?.classList.toggle("hidden") === false;
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Chiudi il menu" : "Apri il menu");
+    });
+    document.querySelectorAll("[data-menu-link]").forEach((l) => l.addEventListener("click", close));
+  }
+  setupHeader();
+  document.addEventListener("astro:after-swap", setupHeader);
+</script>

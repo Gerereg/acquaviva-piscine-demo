@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileCTABar from "../components/MobileCTABar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Manifesto from "../components/sections/Manifesto.astro";
+import Materie from "../components/sections/Materie.astro";
+import Anatomia from "../components/sections/Anatomia.astro";
+import Realizzazioni from "../components/sections/Realizzazioni.astro";
+import Processo from "../components/sections/Processo.astro";
+import Recensioni from "../components/sections/Recensioni.astro";
+import Atelier from "../components/sections/Atelier.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+---
+
+<Layout
+  title="Cucine su misura in Brianza"
+  description="Vesta progetta e costruisce cucine su misura in legno massello, acciaio e pietra nella falegnameria di Lentate sul Seveso. Milano, Brianza, Como, Lecco, Varese."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Manifesto />
+    <Materie />
+    <Anatomia />
+    <Realizzazioni />
+    <Processo />
+    <Recensioni />
+    <Atelier />
+    <FinalCTA />
+  </main>
+  <Footer />
+  <MobileCTABar />
+</Layout>

@@ -1,0 +1,70 @@
+---
+// Gallery editoriale ASIMMETRICA: su lg, 12 colonne con span 7/5 e aspect
+// accordati (9/8 e 4/5) così le altezze combaciano senza buchi.
+const works = [
+  {
+    src: "/media/vesta-isola-rovere.webp",
+    title: "Isola in rovere e acciaio",
+    cap: "Contemporaneo · Como",
+    alt: "Cucina con grande isola in rovere e piano in acciaio, luce naturale",
+    span: "lg:col-span-7",
+    ratio: "aspect-[4/3] lg:aspect-[9/8]",
+  },
+  {
+    src: "/media/vesta-nero-ottone.webp",
+    title: "Cucina in nero e ottone",
+    cap: "Moderno · Milano",
+    alt: "Cucina moderna in nero con accenti in ottone e pietra scura venata",
+    span: "lg:col-span-5",
+    ratio: "aspect-[4/3] lg:aspect-[4/5]",
+  },
+  {
+    src: "/media/vesta-boiserie.webp",
+    title: "Boiserie e zona giorno",
+    cap: "Su misura · Monza",
+    alt: "Boiserie in legno con cucina aperta sulla zona giorno",
+    span: "lg:col-span-5",
+    ratio: "aspect-[4/3] lg:aspect-[4/5]",
+  },
+  {
+    src: "/media/vesta-pietra-naturale.webp",
+    title: "Piano in pietra naturale",
+    cap: "Minimale · Varese",
+    alt: "Cucina minimale luminosa con piano e isola in pietra naturale",
+    span: "lg:col-span-7",
+    ratio: "aspect-[4/3] lg:aspect-[9/8]",
+  },
+];
+---
+
+<section id="realizzazioni" class="bg-stone py-[clamp(4.5rem,10vw,9rem)]">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <header class="reveal flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-4 text-bronze">Realizzazioni</p>
+        <h2 class="text-[clamp(2rem,4vw,3.25rem)]">Cucine che vivono in case vere.</h2>
+      </div>
+      <a
+        href="/realizzazioni"
+        class="group inline-flex items-center gap-2 border-b border-brass pb-1 font-medium text-ink transition-colors hover:text-brass"
+      >
+        Vedi tutte le realizzazioni
+        <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+      </a>
+    </header>
+
+    <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+      {works.map((w, i) => (
+        <figure class={`group reveal ${w.span}`} data-delay={i * 0.06}>
+          <div class={`photo scrim rounded-[4px] ${w.ratio}`}>
+            <img src={w.src} alt={w.alt} width="1600" height="1100" loading="lazy" decoding="async" />
+            <figcaption class="absolute inset-x-0 bottom-0 z-10 p-6">
+              <p class="eyebrow text-stone/85">{w.cap}</p>
+              <p class="mt-1.5 font-display text-2xl font-semibold text-stone">{w.title}</p>
+            </figcaption>
+          </div>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { site } from "../data/site";
+---
+
+<!-- CTA flottante mobile: telefono + WhatsApp sempre visibili (tap target ≥ 48px) -->
+<div class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-ink/10 bg-stone/95 p-3 backdrop-blur lg:hidden">
+  <a
+    href={`tel:${site.phoneHref}`}
+    class="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[2px] bg-graphite font-semibold text-stone"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3 5c0 9 7 16 16 16l1.5-3.5-4-1.5-1.5 1.5a12 12 0 0 1-5-5L11.5 11l-1.5-4L6 5H3Z" fill="currentColor"/>
+    </svg>
+    Chiama
+  </a>
+  <a
+    href={`https://wa.me/${site.whatsappHref}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[2px] bg-ember font-semibold text-stone"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="2"/>
+      <path d="M8.5 8.5c0 4 3 7 7 7l1-2-2.5-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2.5-2 1Z" fill="currentColor"/>
+    </svg>
+    WhatsApp
+  </a>
+</div>

@@ -7,6 +7,13 @@
       "runtimeArgs": ["--prefix", "verdant-venus", "run", "dev", "--", "--port", "4488"],
       "port": 4488,
       "autoPort": false
+    },
+    {
+      "name": "vesta",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "vesta/site", "run", "dev", "--", "--port", "4489"],
+      "port": 4489,
+      "autoPort": false
     }
   ]
 }
