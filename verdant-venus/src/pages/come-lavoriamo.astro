@@ -1,0 +1,71 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import InnerHero from "../components/ui/InnerHero.astro";
+import Faq from "../components/sections/Faq.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+
+const steps = [
+  {
+    n: "01",
+    title: "Sopralluogo",
+    when: "Settimana 1",
+    desc: "Veniamo da te, ascoltiamo il desiderio, misuriamo lo spazio e valutiamo terreno, esposizione e vincoli. Gratis e senza impegno.",
+  },
+  {
+    n: "02",
+    title: "Progetto e preventivo",
+    when: "Settimane 2–4",
+    desc: "Ti presentiamo rendering, scelta dei materiali e un preventivo trasparente. Aggiustiamo insieme finché non è esattamente ciò che vuoi.",
+  },
+  {
+    n: "03",
+    title: "Realizzazione",
+    when: "Settimane 5–14",
+    desc: "Scavo, struttura, impianti, rivestimento. Una sola squadra, cantiere ordinato e aggiornamenti a ogni fase. Zero sorprese.",
+  },
+  {
+    n: "04",
+    title: "Collaudo e assistenza",
+    when: "Consegna + anni a seguire",
+    desc: "Collaudo, avviamento e consegna con istruzioni chiare. Poi restiamo il tuo punto di riferimento per manutenzione e supporto.",
+  },
+];
+---
+
+<PageLayout
+  title="Come lavoriamo — dal sopralluogo al primo tuffo"
+  description="Il metodo Acquaviva per costruire piscine su misura in Versilia: sopralluogo gratuito, progetto e preventivo trasparente, realizzazione e assistenza nel tempo."
+>
+  <InnerHero
+    eyebrow="Come lavoriamo"
+    title="Un percorso chiaro, dal sogno alla realtà."
+    subtitle="Sappiamo che è un investimento importante. Per questo ti diciamo sempre cosa aspettarti, passo dopo passo."
+  />
+
+  <!-- Processo esteso -->
+  <section class="mx-auto max-w-4xl px-5 py-20 lg:px-8 lg:py-28">
+    <ol class="space-y-12">
+      {steps.map((s) => (
+        <li class="reveal grid gap-4 border-t border-sea/15 pt-6 sm:grid-cols-[auto_1fr] sm:gap-8">
+          <span class="display text-5xl font-semibold text-aqua/45">{s.n}</span>
+          <div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h2 class="display text-2xl text-sea">{s.title}</h2>
+              <span class="eyebrow text-aqua">{s.when}</span>
+            </div>
+            <p class="mt-3 text-lg text-sea/75">{s.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="mt-14 rounded-2xl bg-sand/60 p-6 text-sea/80">
+      <strong class="text-sea">Tempistiche:</strong> in media dalla firma del progetto servono
+      10–16 settimane. Per essere pronti per l'estate, l'ideale è iniziare l'iter tra l'autunno
+      e l'inverno.
+    </p>
+  </section>
+
+  <Faq title="Le domande che ci fanno più spesso." />
+  <FinalCTA />
+</PageLayout>

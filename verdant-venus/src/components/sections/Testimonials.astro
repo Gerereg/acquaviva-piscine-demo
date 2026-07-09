@@ -1,33 +1,17 @@
 ---
-const reviews = [
-  {
-    quote:
-      "Avevamo un giardino in pendenza e pensavamo fosse impossibile. Hanno disegnato una piscina a sfioro che sembra nata con la villa. Seguiti in ogni dettaglio.",
-    name: "Famiglia Bertelli",
-    place: "Forte dei Marmi",
-  },
-  {
-    quote:
-      "Trasparenza totale fin dal primo preventivo. Tempi rispettati, cantiere pulito. La spa serale è diventata il nostro posto preferito.",
-    name: "Marco e Giulia",
-    place: "Pietrasanta",
-  },
-  {
-    quote:
-      "Il mosaico è una meraviglia, cambia colore con la luce del tramonto. Lavoro da veri artigiani. Consigliatissimi.",
-    name: "Sig.ra Lombardi",
-    place: "Viareggio",
-  },
-];
+import SectionHeading from "../ui/SectionHeading.astro";
+import StarRating from "../ui/StarRating.astro";
+import { reviews } from "../../data/content";
 ---
 
 <section class="bg-mist/25 py-24 lg:py-32">
   <div class="mx-auto max-w-7xl px-5 lg:px-8">
-    <div class="mb-14 max-w-2xl">
-      <p class="reveal eyebrow mb-5 text-aqua">Dicono di noi</p>
-      <h2 class="reveal display text-[clamp(2rem,4.5vw,3.5rem)] text-sea" data-delay="0.05">
-        La fiducia di chi ci ha scelto.
-      </h2>
+    <div class="mb-14 flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading eyebrow="Dicono di noi" title="La fiducia di chi ci ha scelto." class="max-w-2xl" />
+      <div class="reveal rounded-2xl bg-cream px-5 py-3 text-sea shadow-sm" data-delay="0.1">
+        <StarRating />
+        <p class="mt-1 text-xs text-sea/55">Recensioni verificate Google</p>
+      </div>
     </div>
 
     <div class="grid gap-x-10 gap-y-12 lg:grid-cols-3">
@@ -40,9 +24,7 @@ const reviews = [
               </svg>
             ))}
           </div>
-          <blockquote class="display flex-1 text-2xl leading-snug text-sea">
-            “{r.quote}”
-          </blockquote>
+          <blockquote class="display flex-1 text-2xl leading-snug text-sea">“{r.quote}”</blockquote>
           <figcaption class="mt-6">
             <span class="font-medium text-sea">{r.name}</span>
             <span class="eyebrow ml-2 text-sea/45">{r.place}</span>

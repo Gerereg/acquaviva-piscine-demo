@@ -34,12 +34,18 @@ export const site = {
     instagram: "https://instagram.com/acquaviva",
     facebook: "https://facebook.com/acquaviva",
   },
+  rating: { value: 4.9, count: 87 },
 } as const;
 
 export const nav = [
-  { label: "Realizzazioni", href: "/#realizzazioni" },
-  { label: "Piscine", href: "/#piscine" },
-  { label: "Chi siamo", href: "/#chi-siamo" },
-  { label: "Come lavoriamo", href: "/#come-lavoriamo" },
-  { label: "Contatti", href: "/#contatti" },
+  { label: "Realizzazioni", href: "/realizzazioni" },
+  { label: "Piscine", href: "/piscine" },
+  { label: "Chi siamo", href: "/chi-siamo" },
+  { label: "Come lavoriamo", href: "/come-lavoriamo" },
+  { label: "Contatti", href: "/contatti" },
 ] as const;
+
+// Link WhatsApp con messaggio precompilato
+export function whatsappUrl(text = "Ciao Acquaviva, vorrei un preventivo per la mia piscina.") {
+  return `https://wa.me/${site.whatsappHref}?text=${encodeURIComponent(text)}`;
+}

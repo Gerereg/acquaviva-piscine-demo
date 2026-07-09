@@ -1,0 +1,45 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+  <SectionHeading
+    eyebrow="Dietro le quinte"
+    title="Dal cantiere al primo tuffo."
+    class="mb-4 max-w-2xl"
+  />
+  <p class="reveal mb-12 max-w-2xl text-lg text-sea/75" data-delay="0.1">
+    Ogni piscina passa dalle nostre mani a ogni fase. Niente subappalti a scatola chiusa:
+    lo stesso team che scava è quello che ti consegna le chiavi.
+  </p>
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:gap-6">
+    <figure class="reveal group">
+      <div class="photo aspect-[11/8] rounded-2xl">
+        <img
+          src="/media/acquaviva-cantiere.webp"
+          alt="Cantiere di una piscina in costruzione prima delle finiture"
+          width="1100" height="820" loading="lazy"
+        />
+      </div>
+      <figcaption class="mt-3 flex items-center gap-2 text-sea/70">
+        <span class="eyebrow rounded-full bg-sand px-3 py-1 text-sea">Cantiere</span>
+        Fondazioni, impianti e struttura: la parte che non si vede, fatta bene.
+      </figcaption>
+    </figure>
+
+    <figure class="reveal group" data-delay="0.08">
+      <div class="photo aspect-[11/8] rounded-2xl">
+        <img
+          src="/media/acquaviva-infinity-mare.webp"
+          alt="Piscina a sfioro finita, pronta all'uso, affacciata sul mare"
+          width="1300" height="1100" loading="lazy"
+        />
+      </div>
+      <figcaption class="mt-3 flex items-center gap-2 text-sea/70">
+        <span class="eyebrow rounded-full bg-aqua px-3 py-1 text-cream">Consegna</span>
+        La stessa piscina, il giorno del primo tuffo.
+      </figcaption>
+    </figure>
+  </div>
+</section>

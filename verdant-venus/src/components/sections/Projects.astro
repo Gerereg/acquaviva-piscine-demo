@@ -1,46 +1,16 @@
 ---
 import Button from "../ui/Button.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import { projects } from "../../data/content";
 
-const projects = [
-  {
-    title: "Infinity sul mare",
-    place: "Forte dei Marmi",
-    type: "A sfioro",
-    img: "/media/acquaviva-infinity-mare.webp",
-    alt: "Piscina a sfioro affacciata sul mare a Forte dei Marmi",
-    w: 1300, h: 1100,
-    featured: true,
-  },
-  {
-    title: "Giardino mediterraneo",
-    place: "Pietrasanta",
-    type: "Interrata su misura",
-    img: "/media/acquaviva-villa-tramonto.webp",
-    alt: "Villa con piscina interrata e giardino mediterraneo a Pietrasanta",
-    w: 1100, h: 820,
-    featured: false,
-  },
-  {
-    title: "Mosaico d'autore",
-    place: "Viareggio",
-    type: "Mosaico",
-    img: "/media/acquaviva-mosaico-dautore.webp",
-    alt: "Piscina rivestita in mosaico verde al sole a Viareggio",
-    w: 1100, h: 820,
-    featured: false,
-  },
-];
+const featured = projects[0];
+const rest = projects.slice(1);
 ---
 
 <section id="realizzazioni" class="bg-sea py-24 text-cream lg:py-32">
   <div class="mx-auto max-w-7xl px-5 lg:px-8">
     <div class="mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
-      <div class="max-w-2xl">
-        <p class="reveal eyebrow mb-5 text-mist">Realizzazioni</p>
-        <h2 class="reveal display text-[clamp(2rem,4.5vw,3.5rem)] text-cream" data-delay="0.05">
-          Progetti che parlano da soli.
-        </h2>
-      </div>
+      <SectionHeading eyebrow="Realizzazioni" title="Progetti che parlano da soli." tone="dark" class="max-w-2xl" />
       <div class="reveal" data-delay="0.1">
         <Button href="/realizzazioni" variant="ghost" class="!border-cream/30 !text-cream hover:!bg-cream/10">
           Vedi tutte
@@ -49,19 +19,18 @@ const projects = [
     </div>
 
     <div class="grid gap-5 lg:grid-cols-2 lg:gap-6">
-      <!-- Realizzazione in evidenza -->
-      <a href="/realizzazioni" class="reveal group lg:row-span-2">
+      <a href={`/realizzazioni#${featured.slug}`} class="reveal group lg:row-span-2">
         <div class="photo scrim aspect-[13/11] h-full rounded-2xl lg:aspect-auto">
-          <img src={projects[0].img} alt={projects[0].alt} width={projects[0].w} height={projects[0].h} loading="lazy" />
+          <img src={featured.img} alt={featured.alt} width={featured.w} height={featured.h} loading="lazy" />
           <div class="absolute inset-x-0 bottom-0 z-10 p-7">
-            <span class="eyebrow text-white/85">{projects[0].type} · {projects[0].place}</span>
-            <h3 class="display mt-2 text-3xl text-white">{projects[0].title}</h3>
+            <span class="eyebrow text-white/85">{featured.type} · {featured.place}</span>
+            <h3 class="display mt-2 text-3xl text-white">{featured.title}</h3>
           </div>
         </div>
       </a>
 
-      {projects.slice(1).map((p, i) => (
-        <a href="/realizzazioni" class="reveal group" data-delay={((i + 1) * 0.06).toFixed(2)}>
+      {rest.map((p, i) => (
+        <a href={`/realizzazioni#${p.slug}`} class="reveal group" data-delay={((i + 1) * 0.06).toFixed(2)}>
           <div class="photo scrim aspect-[11/8] rounded-2xl">
             <img src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 z-10 p-6">

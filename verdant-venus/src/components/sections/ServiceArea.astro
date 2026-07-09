@@ -1,0 +1,29 @@
+---
+import { site } from "../../data/site";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section class="bg-sand/40 py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionHeading eyebrow="Zona servita" title="Un partner locale, sul territorio." class="max-w-xl" />
+        <p class="reveal mt-6 max-w-md text-lg text-sea/75" data-delay="0.1">
+          Lavoriamo in tutta la Versilia e la Costa Toscana. Conosciamo il clima, i terreni
+          e i vincoli paesaggistici della zona: è il vantaggio di scegliere chi è di qui.
+        </p>
+      </div>
+
+      <ul class="reveal flex flex-wrap gap-3" data-delay="0.08">
+        {site.serviceArea.map((c) => (
+          <li class="flex items-center gap-2 rounded-full border border-sea/15 bg-cream px-4 py-2 font-medium text-sea">
+            <span class="h-1.5 w-1.5 rounded-full bg-aqua"></span>{c}
+          </li>
+        ))}
+        <li class="flex items-center rounded-full bg-sea px-4 py-2 font-medium text-cream">
+          …e provincia
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

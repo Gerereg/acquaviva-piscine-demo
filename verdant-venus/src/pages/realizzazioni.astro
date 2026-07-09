@@ -1,0 +1,131 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import InnerHero from "../components/ui/InnerHero.astro";
+import Lightbox from "../components/ui/Lightbox.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+import { projects } from "../data/content";
+
+const types = ["Tutte", "A sfioro", "Interrata su misura", "Mosaico"];
+---
+
+<PageLayout
+  title="Realizzazioni"
+  description="Le piscine su misura realizzate da Acquaviva in Versilia: piscine a sfioro, interrate e a mosaico. Case study raccontate, sfida, soluzione e risultato."
+>
+  <InnerHero
+    eyebrow="Realizzazioni"
+    title="Ogni progetto ha una storia."
+    subtitle="Sfoglia alcune delle piscine che abbiamo costruito in Versilia. Dietro ogni foto, una sfida risolta su misura."
+    image="/media/acquaviva-villa-tramonto.webp"
+    alt="Villa con piscina interrata al tramonto in Versilia"
+  />
+
+  <!-- Gallery filtrabile -->
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+    <div class="mb-10 flex flex-wrap gap-2" data-filters>
+      {types.map((t, i) => (
+        <button
+          type="button"
+          class:list={[
+            "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+            i === 0 ? "border-sea bg-sea text-cream" : "border-sea/20 text-sea hover:border-aqua hover:text-aqua",
+          ]}
+          data-filter={t}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-gallery>
+      {projects.map((p) => (
+        <button
+          type="button"
+          class="group text-left"
+          data-lightbox
+          data-full={p.img}
+          data-caption={`${p.title} · ${p.place}`}
+          data-item-type={p.type}
+          aria-label={`Ingrandisci ${p.title}`}
+        >
+          <div class="photo scrim aspect-[4/3] rounded-2xl">
+            <img src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5">
+              <span class="eyebrow text-white/85">{p.type} · {p.year}</span>
+              <h2 class="display mt-1 text-2xl text-white">{p.title}</h2>
+            </div>
+          </div>
+        </button>
+      ))}
+    </div>
+    <p class="mt-8 text-sea/60">E molte altre: raccontaci la tua e diventerà la prossima.</p>
+  </section>
+
+  <!-- Case study raccontate -->
+  <section class="bg-sand/40 py-20 lg:py-28">
+    <div class="mx-auto max-w-5xl px-5 lg:px-8">
+      <p class="eyebrow mb-3 text-aqua">Case study</p>
+      <h2 class="display mb-14 text-[clamp(1.8rem,4vw,2.8rem)] text-sea">Come nascono, nel dettaglio.</h2>
+
+      <div class="space-y-16">
+        {projects.map((p, i) => (
+          <article id={p.slug} class="scroll-mt-28 grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div class:list={["photo aspect-[4/3] rounded-2xl", i % 2 === 1 && "lg:order-2"]}>
+              <img src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+            </div>
+            <div>
+              <span class="eyebrow text-aqua">{p.type} · {p.place} · {p.year}</span>
+              <h3 class="display mt-2 text-3xl text-sea">{p.title}</h3>
+              <dl class="mt-6 space-y-4">
+                <div>
+                  <dt class="eyebrow text-sea/45">La sfida</dt>
+                  <dd class="mt-1 text-sea/80">{p.challenge}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow text-sea/45">La soluzione</dt>
+                  <dd class="mt-1 text-sea/80">{p.solution}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow text-sea/45">Il risultato</dt>
+                  <dd class="mt-1 text-sea/80">{p.result}</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCTA />
+  <Lightbox />
+</PageLayout>
+
+<script>
+  // Filtro client-side della gallery
+  function setupFilters() {
+    const wrap = document.querySelector<HTMLElement>("[data-filters]");
+    const gallery = document.querySelector<HTMLElement>("[data-gallery]");
+    if (!wrap || !gallery || wrap.dataset.bound) return;
+    wrap.dataset.bound = "true";
+    const buttons = wrap.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("bg-sea", active);
+          b.classList.toggle("text-cream", active);
+          b.classList.toggle("border-sea", active);
+          b.classList.toggle("text-sea", !active);
+          b.classList.toggle("border-sea/20", !active);
+        });
+        gallery.querySelectorAll<HTMLElement>("[data-item-type]").forEach((item) => {
+          item.style.display = f === "Tutte" || item.dataset.itemType === f ? "" : "none";
+        });
+      });
+    });
+  }
+  setupFilters();
+  document.addEventListener("astro:after-swap", setupFilters);
+</script>

@@ -1,0 +1,39 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { site } from "../data/site";
+---
+
+<PageLayout title="Cookie Policy" description="Informativa sull'uso dei cookie del sito Acquaviva." noindex={true}>
+  <article class="mx-auto max-w-3xl px-5 pb-24 pt-36 lg:px-8">
+    <p class="eyebrow mb-4 text-aqua">Informativa</p>
+    <h1 class="display text-[clamp(2.2rem,5vw,3.5rem)] text-sea">Cookie Policy</h1>
+    <p class="mt-4 text-sea/60">Ultimo aggiornamento: giugno 2026</p>
+
+    <div class="mt-10 space-y-8 text-sea/80 [&_h2]:text-2xl [&_h2]:text-sea [&_p]:mt-2">
+      <p class="rounded-xl bg-sand/60 p-4 text-sm text-sea/70">
+        Nota: testo di esempio per una demo. Va adeguato ai cookie effettivamente utilizzati
+        (es. analytics, mappe) prima della pubblicazione.
+      </p>
+
+      <section>
+        <h2 class="display">Cosa sono i cookie</h2>
+        <p>I cookie sono piccoli file di testo che i siti salvano sul dispositivo dell'utente per farlo funzionare o per raccogliere informazioni sulla navigazione.</p>
+      </section>
+
+      <section>
+        <h2 class="display">Cookie utilizzati</h2>
+        <p><strong>Tecnici:</strong> necessari al funzionamento del sito, non richiedono consenso. <strong>Di terze parti:</strong> questo sito può incorporare una mappa (OpenStreetMap), che può impostare cookie propri. Non utilizziamo cookie di profilazione senza il tuo consenso.</p>
+      </section>
+
+      <section>
+        <h2 class="display">Gestione dei cookie</h2>
+        <p>Puoi gestire o disabilitare i cookie dalle impostazioni del tuo browser. La disattivazione di alcuni cookie potrebbe limitare alcune funzionalità del sito.</p>
+      </section>
+
+      <section>
+        <h2 class="display">Contatti</h2>
+        <p>Per qualsiasi domanda sull'uso dei cookie puoi scrivere a {site.email}.</p>
+      </section>
+    </div>
+  </article>
+</PageLayout>

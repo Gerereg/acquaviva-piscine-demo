@@ -1,0 +1,36 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import InnerHero from "../../components/ui/InnerHero.astro";
+import FinalCTA from "../../components/sections/FinalCTA.astro";
+import { guides } from "../../data/content";
+
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString("it-IT", { year: "numeric", month: "long" });
+---
+
+<PageLayout
+  title="Guide — piscine su misura, costi e consigli"
+  description="Guide pratiche e oneste sulle piscine su misura: quanto costano, permessi e tempi, quale rivestimento scegliere. A cura di Acquaviva, Versilia."
+>
+  <InnerHero
+    eyebrow="Guide"
+    title="Prima di costruire, informati."
+    subtitle="Risposte oneste alle domande che ci fanno più spesso. Niente marketing, solo esperienza di cantiere."
+  />
+
+  <section class="mx-auto max-w-5xl px-5 py-20 lg:px-8 lg:py-28">
+    <div class="divide-y divide-sea/12 border-y border-sea/12">
+      {guides.map((g) => (
+        <a href={`/guide/${g.slug}`} class="group flex flex-col gap-2 py-8 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div class="max-w-2xl">
+            <h2 class="display text-2xl text-sea transition-colors group-hover:text-aqua">{g.title}</h2>
+            <p class="mt-2 text-sea/70">{g.excerpt}</p>
+          </div>
+          <span class="eyebrow shrink-0 text-sea/45">{fmt(g.date)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <FinalCTA />
+</PageLayout>

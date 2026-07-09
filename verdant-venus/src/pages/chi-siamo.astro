@@ -1,0 +1,81 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import InnerHero from "../components/ui/InnerHero.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+
+const valori = [
+  { t: "Artigianalità", d: "Ogni piscina è un pezzo unico, seguito a mano dalla prima misura all'ultima tessera." },
+  { t: "Trasparenza", d: "Preventivi chiari, tempi definiti, nessuna sorpresa in corso d'opera." },
+  { t: "Territorio", d: "Siamo della Versilia. Conosciamo terreni, clima e vincoli meglio di chiunque venga da fuori." },
+];
+---
+
+<PageLayout
+  title="Chi siamo — artigiani dell'acqua in Versilia"
+  description="Acquaviva è un'impresa artigiana della Versilia specializzata in piscine su misura. La nostra storia, i valori e la squadra che segue ogni progetto."
+>
+  <InnerHero
+    eyebrow="Chi siamo"
+    title="Artigiani dell'acqua, dal 2004."
+    subtitle="Una squadra sola, dalla prima visita al primo tuffo — e negli anni a seguire."
+    image="/media/acquaviva-team.webp"
+    alt="Progettazione di una piscina su misura sul tavolo da disegno"
+  />
+
+  <!-- Storia -->
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow mb-5 text-aqua">La nostra storia</p>
+        <h2 class="display text-[clamp(1.8rem,4vw,3rem)] text-sea">
+          Nati in Versilia, cresciuti a bordo piscina.
+        </h2>
+        <div class="mt-6 space-y-4 text-lg text-sea/75">
+          <p>
+            Acquaviva nasce oltre vent'anni fa dalla passione per l'outdoor di pregio. Abbiamo
+            iniziato con poche piscine all'anno, seguite maniacalmente. Non è mai cambiato.
+          </p>
+          <p>
+            Oggi siamo una squadra affiatata di progettisti, muratori specializzati e posatori
+            di mosaico. Costruiamo poche piscine, ma le costruiamo bene: è la scelta che ci
+            permette di seguire ogni cantiere di persona.
+          </p>
+        </div>
+      </div>
+      <div class="photo aspect-[4/3] rounded-2xl">
+        <img src="/media/acquaviva-atelier.webp" alt="La squadra Acquaviva al lavoro in cantiere" width="1100" height="825" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Numeri -->
+  <section class="bg-sea py-16 text-cream lg:py-20">
+    <dl class="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-5 text-center sm:grid-cols-3 lg:px-8">
+      {[
+        { v: "200+", l: "Piscine realizzate" },
+        { v: "20+", l: "Anni in Versilia" },
+        { v: "100%", l: "Progetti su misura" },
+      ].map((s) => (
+        <div>
+          <dd class="display text-[clamp(2.4rem,5vw,3.6rem)] font-semibold text-cream">{s.v}</dd>
+          <dt class="mt-1 text-cream/70">{s.l}</dt>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- Valori -->
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+    <p class="eyebrow mb-5 text-aqua">I nostri valori</p>
+    <div class="grid gap-px overflow-hidden rounded-2xl bg-sea/10 sm:grid-cols-3">
+      {valori.map((v) => (
+        <div class="bg-cream p-8 lg:p-10">
+          <h3 class="display text-2xl text-sea">{v.t}</h3>
+          <p class="mt-3 text-sea/75">{v.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <FinalCTA />
+</PageLayout>

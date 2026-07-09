@@ -1,0 +1,44 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { site } from "../data/site";
+---
+
+<PageLayout title="Privacy Policy" description="Informativa sul trattamento dei dati personali di Acquaviva S.r.l." noindex={true}>
+  <article class="mx-auto max-w-3xl px-5 pb-24 pt-36 lg:px-8">
+    <p class="eyebrow mb-4 text-aqua">Informativa</p>
+    <h1 class="display text-[clamp(2.2rem,5vw,3.5rem)] text-sea">Privacy Policy</h1>
+    <p class="mt-4 text-sea/60">Ultimo aggiornamento: giugno 2026</p>
+
+    <div class="mt-10 space-y-8 text-sea/80 [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:text-sea [&_p]:mt-2">
+      <p class="rounded-xl bg-sand/60 p-4 text-sm text-sea/70">
+        Nota: questo è un testo di esempio per una demo. Prima della pubblicazione va completato
+        con i dati reali del titolare e verificato da un consulente.
+      </p>
+
+      <section>
+        <h2 class="display">Titolare del trattamento</h2>
+        <p>{site.legalName} — {site.address.street}, {site.address.zip} {site.address.city} ({site.address.region}). Email: {site.email}.</p>
+      </section>
+
+      <section>
+        <h2 class="display">Dati raccolti</h2>
+        <p>Raccogliamo i dati che ci fornisci volontariamente tramite il modulo di contatto (nome, telefono, email, località ed eventuale messaggio) al fine di rispondere alla tua richiesta di preventivo o sopralluogo. Possiamo inoltre raccogliere dati di navigazione anonimi a fini statistici.</p>
+      </section>
+
+      <section>
+        <h2 class="display">Finalità e base giuridica</h2>
+        <p>I dati sono trattati per dare seguito alla tua richiesta (esecuzione di misure precontrattuali) e, previo consenso, per eventuali comunicazioni informative. Non sono utilizzati per finalità diverse da quelle indicate.</p>
+      </section>
+
+      <section>
+        <h2 class="display">Conservazione</h2>
+        <p>I dati sono conservati per il tempo necessario a gestire la richiesta e ad adempiere agli obblighi di legge, e comunque non oltre i termini previsti dalla normativa vigente.</p>
+      </section>
+
+      <section>
+        <h2 class="display">I tuoi diritti</h2>
+        <p>Puoi in qualsiasi momento richiedere accesso, rettifica, cancellazione, limitazione e portabilità dei tuoi dati, oppure opporti al trattamento, scrivendo a {site.email}. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali.</p>
+      </section>
+    </div>
+  </article>
+</PageLayout>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  tone?: "light" | "dark"; // dark = testo chiaro su fondo scuro
+  class?: string;
+}
+const { eyebrow, title, tone = "light", class: className = "" } = Astro.props;
+const eyebrowColor = tone === "dark" ? "text-mist" : "text-aqua";
+const titleColor = tone === "dark" ? "text-cream" : "text-sea";
+---
+
+<div class={className}>
+  <p class:list={["reveal eyebrow mb-5", eyebrowColor]}>{eyebrow}</p>
+  <h2 class:list={["reveal display text-[clamp(2rem,4.5vw,3.5rem)]", titleColor]} data-delay="0.05">
+    {title}
+  </h2>
+</div>

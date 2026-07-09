@@ -1,0 +1,27 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  alt?: string;
+}
+const { eyebrow, title, subtitle, image, alt = "" } = Astro.props;
+---
+
+<section class="relative flex min-h-[54svh] items-end overflow-hidden bg-ink pt-24">
+  {image && (
+    <div class="photo scrim absolute inset-0 z-0">
+      <img src={image} alt={alt} class="h-full w-full object-cover" width="1600" height="900" fetchpriority="high" />
+    </div>
+  )}
+  {!image && <div class="absolute inset-0 z-0 bg-gradient-to-br from-sea to-ink"></div>}
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 lg:px-8 lg:pb-20">
+    <p class="eyebrow mb-4 flex items-center gap-3 text-mist">
+      <span class="h-px w-8 bg-sun"></span>{eyebrow}
+    </p>
+    <h1 class="display max-w-3xl text-[clamp(2.4rem,6vw,4.5rem)] text-cream">{title}</h1>
+    {subtitle && <p class="mt-5 max-w-xl text-lg text-cream/85">{subtitle}</p>}
+  </div>
+</section>

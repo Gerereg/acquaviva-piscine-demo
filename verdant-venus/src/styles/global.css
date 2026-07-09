@@ -62,45 +62,49 @@
   color: var(--color-cream);
 }
 
-/* ── Registro tipografico editoriale ────────────────────────────────── */
-/* Eyebrow / didascalia da catalogo: maiuscoletto spaziato */
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
+/* Classi custom in @layer components: così le utility Tailwind (es. absolute,
+   inset-0) possono sovrascriverle quando serve. */
+@layer components {
+  /* ── Registro tipografico editoriale ──────────────────────────────── */
+  /* Eyebrow / didascalia da catalogo: maiuscoletto spaziato */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
 
-/* Titolo display: corpo grande, leggera enfasi ottica */
-.display {
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-.display em { font-style: italic; font-weight: 400; }
+  /* Titolo display: corpo grande, leggera enfasi ottica */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .display em { font-style: italic; font-weight: 400; }
 
-/* Foto: trattamento uniforme (niente blob, niente gradienti decorativi) */
-.photo { position: relative; overflow: hidden; background: var(--color-sand); }
-.photo img {
-  width: 100%; height: 100%;
-  object-fit: cover; display: block;
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.group:hover .photo img { transform: scale(1.04); }
-/* Scrim funzionale (unico gradiente ammesso: serve a leggere il testo) */
-.scrim::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgb(6 38 46 / 0.88) 0%, rgb(6 38 46 / 0.35) 38%, transparent 72%);
-}
-/* Didascalie sempre leggibili anche su foto molto chiare */
-.scrim h3, .scrim .eyebrow { text-shadow: 0 1px 18px rgb(6 38 46 / 0.55); }
+  /* Foto: trattamento uniforme (niente blob, niente gradienti decorativi) */
+  .photo { position: relative; overflow: hidden; background: var(--color-sand); }
+  .photo img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .group:hover .photo img { transform: scale(1.04); }
+  /* Scrim funzionale (unico gradiente ammesso: serve a leggere il testo) */
+  .scrim::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgb(6 38 46 / 0.88) 0%, rgb(6 38 46 / 0.35) 38%, transparent 72%);
+  }
+  /* Didascalie sempre leggibili anche su foto molto chiare */
+  .scrim h3, .scrim .eyebrow { text-shadow: 0 1px 18px rgb(6 38 46 / 0.55); }
 
-/* ── Segno distintivo: linea d'acqua ────────────────────────────────── */
-.waterline { display: block; width: 100%; height: 18px; color: var(--color-aqua); opacity: 0.6; }
-.waterline path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.waterline-track { animation: drift 14s linear infinite; }
+  /* ── Segno distintivo: linea d'acqua ──────────────────────────────── */
+  .waterline { display: block; width: 100%; height: 18px; color: var(--color-aqua); opacity: 0.6; }
+  .waterline path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .waterline-track { animation: drift 14s linear infinite; }
+}
 @keyframes drift { to { transform: translateX(-120px); } }
 
 /* Reveal allo scroll (gestito da GSAP): stato iniziale solo con JS attivo */

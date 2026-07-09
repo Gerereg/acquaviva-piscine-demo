@@ -1,0 +1,51 @@
+---
+// Magnete lead: guida PDF in cambio dell'email. Demo: nessun invio reale.
+---
+
+<section class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+  <div class="reveal overflow-hidden rounded-2xl bg-sea px-6 py-12 text-cream lg:px-14 lg:py-14">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <p class="eyebrow mb-4 text-mist">Guida gratuita</p>
+        <h2 class="display text-[clamp(1.8rem,3.5vw,2.6rem)] text-cream">
+          Quanto costa la piscina dei tuoi sogni?
+        </h2>
+        <p class="mt-4 max-w-md text-cream/80">
+          Una guida onesta di 12 pagine: cosa incide sul prezzo, come leggere un preventivo
+          e gli errori da evitare. Te la mandiamo via email.
+        </p>
+      </div>
+
+      <form class="flex flex-col gap-3 sm:flex-row lg:flex-col" data-guide-form novalidate>
+        <input
+          name="email" type="email" required autocomplete="email" placeholder="La tua email"
+          class="min-h-[52px] w-full rounded-full border border-cream/20 bg-cream/10 px-5 text-cream placeholder:text-cream/50 outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/40"
+        />
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <button type="submit" class="min-h-[52px] shrink-0 rounded-full bg-sun px-7 font-medium text-ink transition-all hover:-translate-y-0.5 hover:bg-sun/90">
+          Ricevi la guida
+        </button>
+        <p data-guide-feedback role="status" class="hidden text-sm text-mist sm:basis-full"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupGuideForm() {
+    const form = document.querySelector<HTMLFormElement>("[data-guide-form]");
+    const fb = document.querySelector<HTMLElement>("[data-guide-feedback]");
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if ((form.elements.namedItem("website") as HTMLInputElement)?.value) return;
+      if (!form.reportValidity()) return;
+      fb?.classList.remove("hidden");
+      if (fb) fb.textContent = "Grazie! Controlla la tua email. (Demo: nessun invio reale)";
+      form.reset();
+    });
+  }
+  setupGuideForm();
+  document.addEventListener("astro:after-swap", setupGuideForm);
+</script>
