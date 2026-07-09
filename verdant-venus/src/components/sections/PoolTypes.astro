@@ -43,8 +43,8 @@ const types = [
         <article class="reveal group" data-delay={(i * 0.06).toFixed(2)}>
           <div class="photo scrim aspect-[4/5] rounded-2xl">
             <img src={t.img} alt={t.alt} width="860" height="1080" loading="lazy" />
-            <div class="absolute inset-x-0 bottom-0 p-6">
-              <h3 class="display text-2xl text-cream">{t.title}</h3>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-6">
+              <h3 class="display text-2xl text-white">{t.title}</h3>
             </div>
           </div>
           <p class="mt-4 text-sea/70">{t.desc}</p>
