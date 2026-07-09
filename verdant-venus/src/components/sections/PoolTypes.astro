@@ -2,24 +2,28 @@
 const types = [
   {
     title: "A sfioro / Infinity",
+    slug: "a-sfioro",
     desc: "L'acqua che si fonde con l'orizzonte. L'effetto wow per ville con vista.",
     img: "/media/acquaviva-tipo-sfioro.webp",
     alt: "Piscina a sfioro con vista sul mare",
   },
   {
     title: "Interrate su misura",
+    slug: "interrate",
     desc: "Forma, profondità e finiture disegnate sul tuo giardino. Nessun limite.",
     img: "/media/acquaviva-tipo-interrata.webp",
     alt: "Piscina interrata su misura nel giardino di una villa",
   },
   {
     title: "Mosaico",
+    slug: "mosaico",
     desc: "Tessere e riflessi preziosi. La piscina diventa un'opera mediterranea.",
     img: "/media/acquaviva-tipo-mosaico.webp",
     alt: "Dettaglio di piscina rivestita in mosaico",
   },
   {
     title: "Wellness & outdoor",
+    slug: "wellness",
     desc: "Idromassaggio, spa, zone relax. L'esperienza non finisce in vasca.",
     img: "/media/acquaviva-tipo-wellness.webp",
     alt: "Vasca idromassaggio outdoor immersa nel verde",
@@ -40,15 +44,17 @@ const types = [
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
       {types.map((t, i) => (
-        <article class="reveal group" data-delay={(i * 0.06).toFixed(2)}>
+        <a href={`/piscine#${t.slug}`} class="reveal group block" data-delay={(i * 0.06).toFixed(2)}>
           <div class="photo scrim aspect-[4/5] rounded-2xl">
             <img src={t.img} alt={t.alt} width="860" height="1080" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 z-10 p-6">
               <h3 class="display text-2xl text-white">{t.title}</h3>
             </div>
           </div>
-          <p class="mt-4 text-sea/70">{t.desc}</p>
-        </article>
+          <p class="mt-4 flex items-center gap-1.5 text-sea/70 transition-colors group-hover:text-aqua">
+            {t.desc}
+          </p>
+        </a>
       ))}
     </div>
   </div>

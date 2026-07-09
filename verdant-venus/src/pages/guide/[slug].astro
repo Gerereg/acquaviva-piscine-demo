@@ -1,7 +1,6 @@
 ---
 import PageLayout from "../../layouts/PageLayout.astro";
 import Button from "../../components/ui/Button.astro";
-import FinalCTA from "../../components/sections/FinalCTA.astro";
 import { guides } from "../../data/content";
 
 export function getStaticPaths() {
@@ -31,6 +30,4 @@ const fmt = (d: string) =>
       </div>
     </div>
   </article>
-
-  <FinalCTA />
 </PageLayout>

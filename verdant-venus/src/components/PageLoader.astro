@@ -1,0 +1,91 @@
+---
+// Loader mostrato solo al primo caricamento / reload della pagina.
+// transition:persist fa sì che NON riappaia ai cambi pagina (View Transitions):
+// l'elemento viene mantenuto tra le navigazioni e, una volta nascosto, resta nascosto.
+---
+
+<div id="page-loader" transition:persist aria-hidden="true">
+  <div class="pl-inner">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="pl-word">Acquaviva</span>
+    <span class="pl-bar"><span></span></span>
+  </div>
+</div>
+
+<style>
+  #page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-cream, #faf7f1);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  #page-loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pl-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-aqua, #1fa0a8);
+    animation: pl-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .pl-word {
+    font-family: var(--font-display, serif);
+    font-weight: 600;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+    color: var(--color-sea, #0a3d4a);
+  }
+  .pl-bar {
+    display: block;
+    width: 120px;
+    height: 2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-sea, #0a3d4a) 12%, transparent);
+    overflow: hidden;
+  }
+  .pl-bar > span {
+    display: block;
+    height: 100%;
+    width: 40%;
+    border-radius: 2px;
+    background: var(--color-aqua, #1fa0a8);
+    animation: pl-slide 1.1s ease-in-out infinite;
+  }
+  @keyframes pl-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pl-slide { 0% { transform: translateX(-120%); } 100% { transform: translateX(340%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pl-inner { animation: none; }
+    .pl-bar > span { animation: none; width: 100%; }
+    #page-loader { transition: opacity 0.2s ease, visibility 0.2s ease; }
+  }
+</style>
+
+<script>
+  // Nasconde il loader dopo il caricamento, con una permanenza minima per non "sfarfallare".
+  (function () {
+    const START = performance.now();
+    const MIN_MS = 550;
+    function hide() {
+      const el = document.getElementById("page-loader");
+      if (!el || el.classList.contains("is-done")) return;
+      const wait = Math.max(0, MIN_MS - (performance.now() - START));
+      // Resta nel DOM ma nascosto: transition:persist lo mantiene nascosto ai cambi pagina.
+      window.setTimeout(() => el.classList.add("is-done"), wait);
+    }
+    if (document.readyState === "complete") hide();
+    else window.addEventListener("load", hide, { once: true });
+    // Fallback di sicurezza
+    window.setTimeout(hide, 4000);
+  })();
+</script>

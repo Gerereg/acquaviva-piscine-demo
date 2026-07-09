@@ -68,6 +68,40 @@ export const projects: Project[] = [
     result:
       "Una superficie che vira dal verde al blu col tramonto: un pezzo unico, resistente e facile da mantenere.",
   },
+  {
+    slug: "spa-sotto-le-stelle",
+    title: "Spa sotto le stelle",
+    place: "Camaiore",
+    type: "Wellness",
+    year: 2023,
+    img: "/media/acquaviva-tipo-wellness.webp",
+    alt: "Area wellness con idromassaggio outdoor immersa nel verde a Camaiore",
+    w: 860,
+    h: 1080,
+    challenge:
+      "Il cliente voleva estendere la stagione della piscina anche alle sere fresche di primavera e autunno.",
+    solution:
+      "Abbiamo aggiunto un'area wellness con idromassaggio riscaldato e nuoto controcorrente, integrata con la vasca principale.",
+    result:
+      "Una zona relax vissuta tutto l'anno, con un'unica gestione dell'acqua e dei consumi.",
+  },
+  {
+    slug: "vasca-tra-gli-ulivi",
+    title: "Vasca tra gli ulivi",
+    place: "Lucca",
+    type: "A sfioro",
+    year: 2022,
+    img: "/media/acquaviva-pergola-tramonto.webp",
+    alt: "Piscina a sfioro con pergola tra gli ulivi al tramonto, nelle colline di Lucca",
+    w: 1600,
+    h: 950,
+    challenge:
+      "Una collina con uliveto e un panorama da valorizzare senza stravolgere il paesaggio agricolo.",
+    solution:
+      "Vasca a sfioro allineata all'orizzonte e pergola in legno per l'ombra, con materiali che dialogano con la campagna toscana.",
+    result:
+      "Una piscina che sembra parte del paesaggio da sempre, perfetta per le lunghe sere d'estate.",
+  },
 ];
 
 export const faqs = [

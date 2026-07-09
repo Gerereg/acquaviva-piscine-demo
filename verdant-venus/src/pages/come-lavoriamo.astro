@@ -2,7 +2,7 @@
 import PageLayout from "../layouts/PageLayout.astro";
 import InnerHero from "../components/ui/InnerHero.astro";
 import Faq from "../components/sections/Faq.astro";
-import FinalCTA from "../components/sections/FinalCTA.astro";
+import CtaBand from "../components/sections/CtaBand.astro";
 
 const steps = [
   {
@@ -40,6 +40,8 @@ const steps = [
     eyebrow="Come lavoriamo"
     title="Un percorso chiaro, dal sogno alla realtà."
     subtitle="Sappiamo che è un investimento importante. Per questo ti diciamo sempre cosa aspettarti, passo dopo passo."
+    image="/media/acquaviva-cantiere.webp"
+    alt="Escavatore al lavoro nella fase di scavo di una piscina"
   />
 
   <!-- Processo esteso -->
@@ -67,5 +69,5 @@ const steps = [
   </section>
 
   <Faq title="Le domande che ci fanno più spesso." />
-  <FinalCTA />
+  <CtaBand />
 </PageLayout>

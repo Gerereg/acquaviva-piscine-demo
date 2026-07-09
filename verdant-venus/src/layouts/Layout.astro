@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { site } from "../data/site";
+import PageLoader from "../components/PageLoader.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -84,6 +85,7 @@ const jsonLd = {
     <ClientRouter />
   </head>
   <body>
+    <PageLoader />
     <slot />
     <script>
       import "../scripts/motion.ts";
